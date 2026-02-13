@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسائل الفيزياء الكهربائية | كلية الهندسة</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #283593;
+            --accent: #5c6bc0;
+            --light: #e8eaf6;
+            --dark: #0a0e3f;
+            --success: #2e7d32;
+            --warning: #ff8f00;
+            --info: #0288d1;
+            --danger: #c62828;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            padding: 15px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--primary), #3949ab);
+            color: white;
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .english-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .university-info {
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-size: 1.15rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .copyright-banner {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 1.1rem;
+            margin: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .copyright-banner .english {
+            display: block;
+            margin-top: 5px;
+            opacity: 0.9;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tabs-container {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 15px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .tabs-container::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .tab {
+            flex: 0 0 auto;
+            padding: 14px 25px;
+            margin: 0 8px;
+            background: var(--light);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(26, 35, 126, 0.4);
+        }
+
+        main {
+            padding: 25px;
+        }
+
+        .lecture-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .lecture-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lecture-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(120deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .lecture-header h2 {
+            font-size: 2.1rem;
+            margin-bottom: 10px;
+        }
+
+        .lecture-header .english {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            margin-top: 8px;
+        }
+
+        .example {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            border: 2px solid var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .example:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            border-color: var(--accent);
+        }
+
+        .example-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 42px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .example-title {
+            font-size: 1.55rem;
+            color: var(--secondary);
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .problem-section {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--info);
+        }
+
+        .problem-title {
+            color: var(--info);
+            margin-bottom: 18px;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-title::before {
+            content: "❓";
+            font-size: 1.4rem;
+        }
+
+        .problem-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+        }
+
+        .problem-content p {
+            margin: 10px 0;
+        }
+
+        .arabic {
+            font-weight: 600;
+            color: #1a237e;
+            margin: 12px 0 8px;
+        }
+
+        .english {
+            color: #546e7a;
+            font-style: italic;
+            margin-top: 8px;
+            padding-left: 15px;
+            border-left: 3px solid #e0e0e0;
+        }
+
+        .solution-section {
+            background: #e8f5e9;
+            border-radius: 15px;
+            padding: 28px;
+            margin: 25px 0;
+            border-left: 4px solid var(--success);
+        }
+
+        .solution-title {
+            color: var(--success);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .solution-title::before {
+            content: "✓";
+            font-size: 1.5rem;
+        }
+
+        .formula-box {
+            background: var(--dark);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 22px 0;
+            font-size: 1.35rem;
+            text-align: center;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            letter-spacing: 0.5px;
+            overflow-x: auto;
+        }
+
+        .result-box {
+            background: linear-gradient(120deg, var(--danger), #d32f2f);
+            color: white;
+            border-radius: 14px;
+            padding: 22px;
+            margin: 25px 0;
+            text-align: center;
+            font-size: 1.55rem;
+            font-weight: bold;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .note-box {
+            background: #fff8e1;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 22px 0;
+            border-left: 4px solid var(--warning);
+        }
+
+        .note-title {
+            color: #e65100;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-title::before {
+            content: "💡";
+            font-size: 1.3rem;
+        }
+
+        .final-notes {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .final-notes h3 {
+            text-align: center;
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            color: #bbdefb;
+        }
+
+        .final-notes ul {
+            list-style: none;
+            padding: 0 20px;
+        }
+
+        .final-notes li {
+            padding: 14px 20px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .final-notes li::before {
+            content: "✓";
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--success);
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.92);
+            text-align: center;
+            padding: 28px;
+            margin-top: 20px;
+            border-radius: 18px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        footer .english {
+            display: block;
+            margin-top: 8px;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            h1 {
+                font-size: 2.1rem;
+            }
+            .english-title {
+                font-size: 1.3rem;
+            }
+            .university-info {
+                font-size: 1.05rem;
+                padding: 7px 20px;
+            }
+            .tab {
+                padding: 12px 18px;
+                font-size: 0.95rem;
+            }
+            .example {
+                padding: 22px;
+            }
+            .formula-box {
+                font-size: 1.2rem;
+                padding: 16px;
+            }
+            .result-box {
+                font-size: 1.4rem;
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 25px 20px;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .english-title {
+                font-size: 1.2rem;
+            }
+            .university-info {
+                font-size: 1rem;
+                display: block;
+                margin-top: 12px;
+            }
+            .tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+                margin: 0 5px;
+            }
+            main {
+                padding: 20px 15px;
+            }
+            .lecture-header h2 {
+                font-size: 1.8rem;
+            }
+            .lecture-header .english {
+                font-size: 1.25rem;
+            }
+            .example {
+                padding: 20px 18px;
+            }
+            .example-number {
+                width: 38px;
+                height: 38px;
+                line-height: 38px;
+                font-size: 1.2rem;
+            }
+            .example-title {
+                font-size: 1.4rem;
+            }
+            .formula-box {
+                font-size: 1.1rem;
+                padding: 14px;
+            }
+            .result-box {
+                font-size: 1.35rem;
+                padding: 16px;
+            }
+            .problem-content, .note-box, .solution-section {
+                font-size: 1.05rem;
+            }
+            footer {
+                padding: 22px 15px;
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+            .english-title {
+                font-size: 1.1rem;
+            }
+            .tab {
+                padding: 9px 12px;
+                font-size: 0.85rem;
+            }
+            .formula-box {
+                font-size: 1rem;
+            }
+            .result-box {
+                font-size: 1.25rem;
+            }
+            .final-notes li {
+                font-size: 1.05rem;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>مسائل الفيزياء الكهربائية والمغناطيسية</h1>
+                <div class="english-title">Electricity and Magnetism Problems Collection</div>
+                <div class="university-info">كلية الهندسة - هندسة الأمن السيبراني - المرحلة الأولى - جامعة المنارة</div>
+            </div>
+        </header>
+
+        <div class="copyright-banner">
+            <strong>جميع الحقوق محفوظة © للطالب علي عدنان</strong>
+            <span class="english">All Rights Reserved © for Student Ali Adnan</span>
+        </div>
+
+        <nav>
+            <div class="tabs-container">
+                <button class="tab active" data-tab="lecture3">المحاضرة الثالثة</button>
+                <button class="tab" data-tab="lecture4">المحاضرة الرابعة</button>
+                <button class="tab" data-tab="lecture5">المحاضرة الخامسة</button>
+            </div>
+        </nav>
+
+        <main>
+            <!-- Lecture 3 -->
+            <section id="lecture3" class="lecture-section active">
+                <div class="lecture-header">
+                    <h2>المحاضرة الثالثة | قانون كولوم والمجالات الكهربائية</h2>
+                    <div class="english">Lecture 3 | Coulomb's Law and Electric Fields</div>
+                </div>
+
+                <!-- Example 1 -->
+                <div class="example">
+                    <div class="example-number">1</div>
+                    <h3 class="example-title">المثال الأول | Example 1</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">شحنتان موجبتان مثبتتان على محور السينات:</p>
+                            <p>• \( q_1 = 1.60 \times 10^{-19}  \text{C} \)</p>
+                            <p>• \( q_2 = 3.20 \times 10^{-19}  \text{C} \)</p>
+                            <p>• البعد بينهما \( R = 0.0200  \text{m} \)</p>
+                            <p>احسب مقدار واتجاه القوة الكهروستاتيكية المؤثرة على الجسيم الأول من الجسيم الثاني.</p>
+                            <p class="english">Two positively charged particles fixed on the x-axis with charges \( q_1 = 1.60 \times 10^{-19}  \text{C} \) and \( q_2 = 3.20 \times 10^{-19}  \text{C} \), separated by \( R = 0.0200  \text{m} \). Find the magnitude and direction of the electrostatic force on particle 1 due to particle 2.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p>باستخدام قانون كولوم:</p>
+                        <div class="formula-box">
+                            \( F = k \frac{|q_1 q_2|}{r^2} = (8.99 \times 10^9) \frac{(1.60 \times 10^{-19})(3.20 \times 10^{-19})}{(0.0200)^2} \)
+                        </div>
+                        <div class="formula-box">
+                            \( F = 1.15 \times 10^{-24}  \text{N} \)
+                        </div>
+                        <div class="note-box">
+                            <div class="note-title">ملاحظة | Note</div>
+                            <p>الاتجاه: 180° (باتجاه السالب من محور السينات) لأن الشحنتين متماثلتان في الإشارة فتتنافران.</p>
+                            <p class="english">Direction: 180° (negative x-axis) due to repulsion between like charges.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 3 -->
+                <div class="example">
+                    <div class="example-number">3</div>
+                    <h3 class="example-title">المثال الثالث | Example 3</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">عملتان معدنيتان تبعدان 1.5 م عن بعضهما وتحملان شحنة متماثلة. إذا كانت القوة بينهما 2 نيوتن، فما مقدار الشحنة على كل منهما؟ (اعتبر العملتين كشحنتين نقطيتين)</p>
+                            <p class="english">Two coins 1.5 m apart carry identical charges and experience a 2 N force. Find the charge on each coin (approximate as point charges).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <div class="formula-box">
+                            \( F = k \frac{q^2}{r^2} \implies q = \sqrt{\frac{F r^2}{k}} = \sqrt{\frac{(2)(1.5)^2}{9 \times 10^9}} \)
+                        </div>
+                        <div class="result-box">
+                            \( q = 2.24 \times 10^{-5}  \text{C} = 22.4  \mu\text{C} \)
+                        </div>
+                        <div class="note-box">
+                            <div class="note-title">ملاحظة | Note</div>
+                            <p>قطر العملة ضئيل مقارنة بالمسافة بينهما.</p>
+                            <p class="english">Diameter of coin is negligible compared to separation distance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 4 -->
+                <div class="example">
+                    <div class="example-number">4</div>
+                    <h3 class="example-title">المثال الرابع | Example 4</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">أعد حل المثال السابق إذا كانت العملتان مغمورتين في الماء (الثابت العازل \( K = 80 \)).</p>
+                            <p class="english">Repeat Example 3 if the coins are submerged in water (\( K = 80 \)).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <div class="formula-box">
+                            \( F = \frac{1}{4\pi K \varepsilon_0} \frac{q^2}{r^2} \implies q = \sqrt{\frac{F r^2 K}{k}} = \sqrt{\frac{(2)(1.5)^2 (80)}{9 \times 10^9}} \)
+                        </div>
+                        <div class="result-box">
+                            \( q = 2.0 \times 10^{-4}  \text{C} = 200  \mu\text{C} \)
+                        </div>
+                        <div class="note-box">
+                            <div class="note-title">ملاحظة | Note</div>
+                            <p>وجود العازل يقلل القوة الفعلية، لذا نحتاج شحنة أكبر لنحصل على نفس القوة.</p>
+                            <p class="english">Dielectric reduces effective force, requiring larger charge for same force magnitude.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 5 -->
+                <div class="example">
+                    <div class="example-number">5</div>
+                    <h3 class="example-title">المثال الخامس | Example 5</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">نواة هيليوم بشحنة \(+2e\) ونواة نيون بشحنة \(+10e\) تبعدان 3.0 نانومتر في الفراغ. احسب القوة التنافرية بينهما. (\( e = 1.60 \times 10^{-19}  \text{C} \))</p>
+                            <p class="english">Helium nucleus (\(+2e\)) and neon nucleus (\(+10e\)) are 3.0 nm apart in vacuum. Find the repulsive force. (\( e = 1.60 \times 10^{-19}  \text{C} \))</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <div class="formula-box">
+                            \( F = k \frac{(2e)(10e)}{r^2} = (9.0 \times 10^9) \frac{20 (1.60 \times 10^{-19})^2}{(3.0 \times 10^{-9})^2} \)
+                        </div>
+                        <div class="result-box">
+                            \( F = 5.1 \times 10^{-10}  \text{N} = 0.51  \text{nN} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 6 -->
+                <div class="example">
+                    <div class="example-number">6</div>
+                    <h3 class="example-title">المثال السادس | Example 6</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">في نموذج بور لذرة الهيدروجين، يدور إلكترون حول بروتون في مدار نصف قطره \( 5.3 \times 10^{-11}  \text{m} \). احسب:</p>
+                            <p>(أ) قوة التجاذب الكهربائية</p>
+                            <p>(ب) سرعة الإلكترون (كتلة الإلكترون \( 9.1 \times 10^{-31}  \text{kg} \))</p>
+                            <p class="english">In Bohr's hydrogen atom model, an electron orbits a proton at radius \( 5.3 \times 10^{-11}  \text{m} \). Find:</p>
+                            <p>(a) Electrical attraction force</p>
+                            <p>(b) Electron speed (\( m_e = 9.1 \times 10^{-31}  \text{kg} \))</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p><strong>(أ) القوة | Force:</strong></p>
+                        <div class="formula-box">
+                            \( F = k \frac{e^2}{r^2} = (9.0 \times 10^9) \frac{(1.6 \times 10^{-19})^2}{(5.3 \times 10^{-11})^2} = 8.2 \times 10^{-8}  \text{N} \)
+                        </div>
+                        <p><strong>(ب) السرعة | Speed:</strong></p>
+                        <p>القوة الكهربائية = القوة الجاذبة المركزية:</p>
+                        <div class="formula-box">
+                            \( F = \frac{m v^2}{r} \implies v = \sqrt{\frac{F r}{m}} = \sqrt{\frac{(8.2 \times 10^{-8})(5.3 \times 10^{-11})}{9.1 \times 10^{-31}}} \)
+                        </div>
+                        <div class="result-box">
+                            \( v = 2.2 \times 10^6  \text{m/s} \)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lecture 4 -->
+            <section id="lecture4" class="lecture-section">
+                <div class="lecture-header">
+                    <h2>المحاضرة الرابعة | الجهد والسعة الكهربائية</h2>
+                    <div class="english">Lecture 4 | Potential and Capacitance</div>
+                </div>
+
+                <!-- Example 1 -->
+                <div class="example">
+                    <div class="example-number">1</div>
+                    <h3 class="example-title">المثال الأول | Example 1</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">ما مقدار الشغل اللازم لنقل إلكترون من القطب الموجب إلى القطب السالب لبطارية جهدها 12 فولت؟</p>
+                            <p class="english">How much work is required to carry an electron from the positive terminal to the negative terminal of a 12-V battery?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p>الفرق في الجهد: \( V = -12  \text{V} \) (هبوط جهد)</p>
+                        <p>شحنة الإلكترون: \( q = -1.6 \times 10^{-19}  \text{C} \)</p>
+                        <div class="formula-box">
+                            \( W = qV = (-1.6 \times 10^{-19})(-12) = 1.92 \times 10^{-18}  \text{J} \)
+                        </div>
+                        <div class="note-box">
+                            <div class="note-title">ملاحظة | Note</div>
+                            <p>الشغل موجب لأننا ننقل شحنة سالبة عبر هبوط جهد.</p>
+                            <p class="english">Positive work because negative charge moves through potential drop.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 2 -->
+                <div class="example">
+                    <div class="example-number">2</div>
+                    <h3 class="example-title">المثال الثاني | Example 2</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">ما مقدار طاقة الوضع الكهربائية التي يفقدها بروتون عند مروره عبر هبوط جهد مقداره 5 كيلو فولت؟</p>
+                            <p class="english">How much electrical potential energy does a proton lose falling through a 5 kV potential drop?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p>شحنة البروتون: \( q = +1.6 \times 10^{-19}  \text{C} \)</p>
+                        <p>الفرق في الجهد: \( V = -5000  \text{V} \)</p>
+                        <div class="formula-box">
+                            \( \Delta PE_e = qV = (1.6 \times 10^{-19})(-5000) = -8.0 \times 10^{-16}  \text{J} \)
+                        </div>
+                        <div class="note-box">
+                            <div class="note-title">ملاحظة | Note</div>
+                            <p>الإشارة السالبة تعني فقدان الطاقة.</p>
+                            <p class="english">Negative sign indicates energy loss.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 3 -->
+                <div class="example">
+                    <div class="example-number">3</div>
+                    <h3 class="example-title">المثال الثالث | Example 3</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">نواة قصدير بشحنة \( 50e \). احسب الجهد المطلق عند بعد \( 1.0 \times 10^{-12}  \text{m} \) من النواة.</p>
+                            <p class="english">A tin nucleus has charge \( 50e \). Find the absolute potential at radius \( 1.0 \times 10^{-12}  \text{m} \).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <div class="formula-box">
+                            \( V = k \frac{q}{r} = (9.0 \times 10^9) \frac{50 \times 1.6 \times 10^{-19}}{1.0 \times 10^{-12}} = 72,000  \text{V} = 72  \text{kV} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 4 -->
+                <div class="example">
+                    <div class="example-number">4</div>
+                    <h3 class="example-title">المثال الرابع | Example 4</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">شحنة نقطية \(+2.0  \mu\text{C}\) عند \( x = 20  \text{cm} \)، و\(-3.0  \mu\text{C}\) عند \( x = 30  \text{cm} \)، و\(-4.0  \mu\text{C}\) عند \( x = 40  \text{cm} \). احسب الجهد المطلق عند \( x = 0 \).</p>
+                            <p class="english">Point charges: \(+2.0  \mu\text{C}\) at \(x=20  \text{cm}\), \(-3.0  \mu\text{C}\) at \(x=30  \text{cm}\), \(-4.0  \mu\text{C}\) at \(x=40  \text{cm}\). Find absolute potential at \(x=0\).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p>الجهد كمية قياسية (تُجمع جبرياً):</p>
+                        <div class="formula-box">
+                            \( V = k \left( \frac{q_1}{r_1} + \frac{q_2}{r_2} + \frac{q_3}{r_3} \right) \)
+                        </div>
+                        <div class="formula-box">
+                            \( V = (9.0 \times 10^9) \left( \frac{2.0 \times 10^{-6}}{0.20} + \frac{-3.0 \times 10^{-6}}{0.30} + \frac{-4.0 \times 10^{-6}}{0.40} \right) \)
+                        </div>
+                        <div class="formula-box">
+                            \( V = (9.0 \times 10^9)(10^{-5} - 10^{-5} - 10^{-5}) = -90,000  \text{V} = -90  \text{kV} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 5 -->
+                <div class="example">
+                    <div class="example-number">5</div>
+                    <h3 class="example-title">المثال الخامس | Example 5</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">كما في الشكل: شحنة \(+200  \text{pC}\) عند النقطة A و\(-100  \text{pC}\) عند B.</p>
+                            <p>(أ) احسب الجهدين المطلقين عند النقطتين C و D</p>
+                            <p>(ب) ما الشغل اللازم لنقل شحنة \(500  \mu\text{C}\) من C إلى D؟</p>
+                            <p class="english">As shown: \(+200  \text{pC}\) at A, \(-100  \text{pC}\) at B.</p>
+                            <p>(a) Find absolute potentials at points C and D</p>
+                            <p>(b) Work required to transfer \(500  \mu\text{C}\) from C to D?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p><strong>(أ) الجهود | Potentials:</strong></p>
+                        <div class="formula-box">
+                            \( V_C = k \left( \frac{200 \times 10^{-12}}{0.80} + \frac{-100 \times 10^{-12}}{0.20} \right) = -2.25  \text{V} \)
+                        </div>
+                        <div class="formula-box">
+                            \( V_D = k \left( \frac{200 \times 10^{-12}}{0.20} + \frac{-100 \times 10^{-12}}{0.80} \right) = +7.88  \text{V} \)
+                        </div>
+                        <p><strong>(ب) الشغل | Work:</strong></p>
+                        <p>فرق الجهد: \( V = V_D - V_C = 7.88 - (-2.25) = 10.13  \text{V} \)</p>
+                        <div class="formula-box">
+                            \( W = qV = (500 \times 10^{-6})(10.13) = 5.07 \times 10^{-3}  \text{J} = 5.07  \text{mJ} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 6 -->
+                <div class="example">
+                    <div class="example-number">6</div>
+                    <h3 class="example-title">المثال السادس | Example 6</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">مكثف لوحان متوازيان مساحة كل منهما \( 0.5  \text{m}^2 \) والبعد بينهما \( 10  \text{cm} \). احسب السعة.</p>
+                            <p class="english">Parallel-plate capacitor with plate area \( A = 0.5  \text{m}^2 \) and separation \( d = 10  \text{cm} \). Find capacitance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <div class="formula-box">
+                            \( C = \varepsilon_0 \frac{A}{d} = (8.85 \times 10^{-12}) \frac{0.5}{0.10} = 4.425 \times 10^{-11}  \text{F} = 44.25  \text{pF} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 7 -->
+                <div class="example">
+                    <div class="example-number">7</div>
+                    <h3 class="example-title">المثال السابع | Example 7</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">مكثفان على التوالي (\( 3.0  \text{pF} \) و \( 6.0  \text{pF} \)) متصلان بمصدر جهد \( 1000  \text{V} \). احسب:</p>
+                            <p>(أ) السعة المكافئة</p>
+                            <p>(ب) شحنة كل مكثف</p>
+                            <p>(ج) فرق الجهد على كل مكثف</p>
+                            <p>(د) الطاقة المخزنة</p>
+                            <p class="english">Capacitors in series (\( 3.0  \text{pF} \) and \( 6.0  \text{pF} \)) connected across \( 1000  \text{V} \). Find:</p>
+                            <p>(a) Equivalent capacitance</p>
+                            <p>(b) Charge on each capacitor</p>
+                            <p>(c) Potential difference across each</p>
+                            <p>(d) Stored energy</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p><strong>(أ) السعة المكافئة | Equivalent capacitance:</strong></p>
+                        <div class="formula-box">
+                            \( \frac{1}{C_{eq}} = \frac{1}{3.0} + \frac{1}{6.0} = \frac{1}{2.0} \implies C_{eq} = 2.0  \text{pF} \)
+                        </div>
+                        <p><strong>(ب) الشحنة | Charge:</strong></p>
+                        <p>في التوالي: \( q_1 = q_2 = q = C_{eq} V = (2.0 \times 10^{-12})(1000) = 2.0  \text{nC} \)</p>
+                        <p><strong>(ج) فرق الجهد | Potential differences:</strong></p>
+                        <div class="formula-box">
+                            \( V_1 = \frac{q}{C_1} = \frac{2.0 \times 10^{-9}}{3.0 \times 10^{-12}} = 667  \text{V} \)
+                        </div>
+                        <div class="formula-box">
+                            \( V_2 = \frac{q}{C_2} = \frac{2.0 \times 10^{-9}}{6.0 \times 10^{-12}} = 333  \text{V} \)
+                        </div>
+                        <p><strong>(د) الطاقة | Energy:</strong></p>
+                        <div class="formula-box">
+                            \( E_1 = \frac{1}{2} q V_1 = \frac{1}{2} (2.0 \times 10^{-9})(667) = 6.67 \times 10^{-7}  \text{J} \)
+                        </div>
+                        <div class="formula-box">
+                            \( E_2 = \frac{1}{2} q V_2 = \frac{1}{2} (2.0 \times 10^{-9})(333) = 3.33 \times 10^{-7}  \text{J} \)
+                        </div>
+                        <div class="formula-box">
+                            \( E_{\text{total}} = 1.0 \times 10^{-6}  \text{J} = 1.0  \mu\text{J} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 8 -->
+                <div class="example">
+                    <div class="example-number">8</div>
+                    <h3 class="example-title">المثال الثامن | Example 8</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">مكثف لوحان مساحة كل منهما \( 200  \text{cm}^2 \)، والبعد بينهما \( 0.40  \text{cm} \) بهواء بينهما.</p>
+                            <p>(أ) احسب السعة</p>
+                            <p>(ب) إذا وُصل بمصدر \( 500  \text{V} \)، احسب الشحنة والطاقة والمجال الكهربائي</p>
+                            <p>(ج) إذا مُلئ بالسائل (\( K = 2.60 \))، كم شحنة إضافية ستتدفق؟</p>
+                            <p class="english">Parallel-plate capacitor: area \( 200  \text{cm}^2 \), separation \( 0.40  \text{cm} \), air gap.</p>
+                            <p>(a) Capacitance</p>
+                            <p>(b) At \( 500  \text{V} \): charge, energy, electric field</p>
+                            <p>(c) With dielectric (\( K = 2.60 \)), additional charge flow?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p><strong>(أ) السعة | Capacitance:</strong></p>
+                        <div class="formula-box">
+                            \( C = \varepsilon_0 \frac{A}{d} = (8.85 \times 10^{-12}) \frac{200 \times 10^{-4}}{4.0 \times 10^{-3}} = 4.4 \times 10^{-11}  \text{F} = 44  \text{pF} \)
+                        </div>
+                        <p><strong>(ب) عند 500 فولت | At 500 V:</strong></p>
+                        <p>الشحنة: \( q = CV = (4.4 \times 10^{-11})(500) = 2.2 \times 10^{-8}  \text{C} = 22  \text{nC} \)</p>
+                        <p>الطاقة: \( E = \frac{1}{2} qV = \frac{1}{2} (2.2 \times 10^{-8})(500) = 5.5  \mu\text{J} \)</p>
+                        <p>المجال: \( E = \frac{V}{d} = \frac{500}{4.0 \times 10^{-3}} = 1.25 \times 10^5  \text{V/m} \)</p>
+                        <p><strong>(ج) مع العازل | With dielectric:</strong></p>
+                        <p>السعة الجديدة: \( C' = K C = 2.60 \times 44 = 114.4  \text{pF} \)</p>
+                        <p>الشحنة الجديدة: \( q' = C'V = (114.4 \times 10^{-12})(500) = 57.2  \text{nC} \)</p>
+                        <p>الشحنة الإضافية: \( \Delta q = 57.2 - 22 = 35.2  \text{nC} \)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lecture 5 -->
+            <section id="lecture5" class="lecture-section">
+                <div class="lecture-header">
+                    <h2>المحاضرة الخامسة | المقاومة والتيار وقانون أوم</h2>
+                    <div class="english">Lecture 5 | Resistance, Current, and Ohm's Law</div>
+                </div>
+
+                <!-- Example 1 -->
+                <div class="example">
+                    <div class="example-number">1</div>
+                    <h3 class="example-title">المثال الأول | Example 1</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">تيار ثابت مقداره \( 0.50  \text{A} \) يتدفق في سلك. كم شحنة تمر عبر مقطع السلك خلال دقيقة واحدة؟</p>
+                            <p class="english">Steady current \( 0.50  \text{A} \) flows through a wire. How much charge passes in one minute?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <div class="formula-box">
+                            \( q = I t = (0.50)(60) = 30  \text{C} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 2 -->
+                <div class="example">
+                    <div class="example-number">2</div>
+                    <h3 class="example-title">المثال الثاني | Example 2</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">مصباح كهربائي مقاومته \( 240  \Omega \) عند الإضاءة. ما التيار المار فيه عند توصيله بمصدر \( 120  \text{V} \)؟</p>
+                            <p class="english">Light bulb resistance \( 240  \Omega \) when lit. Current when connected to \( 120  \text{V} \) source?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <div class="formula-box">
+                            \( I = \frac{V}{R} = \frac{120}{240} = 0.50  \text{A} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 3 -->
+                <div class="example">
+                    <div class="example-number">3</div>
+                    <h3 class="example-title">المثال الثالث | Example 3</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">كما في الشكل: تيار \( 0.125  \text{A} \). احسب فرق الجهد بين النقاط (أ) A,B (ب) B,C (ج) C,D (د) D,E (هـ) C,E (و) E,C، وحدد النقطة ذات الجهد الأعلى.</p>
+                            <p class="english">As shown: current \( 0.125  \text{A} \). Find potential difference between points (a) A,B (b) B,C (c) C,D (d) D,E (e) C,E (f) E,C, and which point is at higher potential.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p><strong>(أ)</strong> \( V_{AB} = -IR = -(0.125)(10.0) = -1.25  \text{V} \) ← A أعلى جهداً</p>
+                        <p><strong>(ب)</strong> \( V_{BC} = -9.00  \text{V} \) ← B أعلى جهداً (عبر البطارية من الموجب للسالب)</p>
+                        <p><strong>(ج)</strong> \( V_{CD} = -(0.125)(5.00 + 6.00) = -1.38  \text{V} \) ← C أعلى جهداً</p>
+                        <p><strong>(د)</strong> \( V_{DE} = +12.0  \text{V} \) ← E أعلى جهداً (عبر البطارية من السالب للموجب)</p>
+                        <p><strong>(هـ)</strong> \( V_{CE} = -1.38 + 12.0 = +10.62  \text{V} \) ← E أعلى جهداً</p>
+                        <p><strong>(و)</strong> \( V_{EC} = -10.62  \text{V} \) ← E أعلى جهداً</p>
+                        <div class="note-box">
+                            <div class="note-title">ملاحظة هامة | Key Note</div>
+                            <p>التيار يتدفق دائماً من الجهد الأعلى إلى الأدنى عبر المقاومة.</p>
+                            <p class="english">Current always flows from higher to lower potential through a resistor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 5 -->
+                <div class="example">
+                    <div class="example-number">5</div>
+                    <h3 class="example-title">المثال الخامس | Example 5</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">مولد تيار مستمر قوته الدافعة الكهربائية \( 120  \text{V} \). عند تيار خرج \( 20  \text{A} \) يصبح الجهد الطرفي \( 115  \text{V} \).</p>
+                            <p>(أ) ما المقاومة الداخلية؟</p>
+                            <p>(ب) ما الجهد الطرفي عند تيار خرج \( 40  \text{A} \)؟</p>
+                            <p class="english">DC generator emf \( 120  \text{V} \). Terminal voltage \( 115  \text{V} \) at \( 20  \text{A} \) output.</p>
+                            <p>(a) Internal resistance?</p>
+                            <p>(b) Terminal voltage at \( 40  \text{A} \) output?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p><strong>(أ) المقاومة الداخلية | Internal resistance:</strong></p>
+                        <div class="formula-box">
+                            \( V = \varepsilon - I r \implies 115 = 120 - (20) r \implies r = \frac{5}{20} = 0.25  \Omega \)
+                        </div>
+                        <p><strong>(ب) الجهد الطرفي | Terminal voltage:</strong></p>
+                        <div class="formula-box">
+                            \( V = \varepsilon - I r = 120 - (40)(0.25) = 110  \text{V} \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 6 -->
+                <div class="example">
+                    <div class="example-number">6</div>
+                    <h3 class="example-title">المثال السادس | Example 6</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">قضيب معدني طوله \( 2  \text{m} \) وقطره \( 8  \text{mm} \)، ومقاومية المعدن \( 1.76 \times 10^{-8}  \Omega \cdot \text{m} \). احسب مقاومته.</p>
+                            <p class="english">Metal rod: length \( 2  \text{m} \), diameter \( 8  \text{mm} \), resistivity \( 1.76 \times 10^{-8}  \Omega \cdot \text{m} \). Find resistance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p>مساحة المقطع: \( A = \pi r^2 = \pi (4 \times 10^{-3})^2 = 5.03 \times 10^{-5}  \text{m}^2 \)</p>
+                        <div class="formula-box">
+                            \( R = \rho \frac{L}{A} = (1.76 \times 10^{-8}) \frac{2}{5.03 \times 10^{-5}} = 7.0 \times 10^{-4}  \Omega \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 7 -->
+                <div class="example">
+                    <div class="example-number">7</div>
+                    <h3 class="example-title">المثال السابع | Example 7</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">مقاومة ملف نحاسي \( 3.35  \Omega \) عند \( 0^\circ\text{C} \). ما مقاومته عند \( 50^\circ\text{C} \)؟ (\( \alpha = 4.3 \times 10^{-3}  ^\circ\text{C}^{-1} \))</p>
+                            <p class="english">Copper wire coil resistance \( 3.35  \Omega \) at \( 0^\circ\text{C} \). Resistance at \( 50^\circ\text{C} \)? (\( \alpha = 4.3 \times 10^{-3}  ^\circ\text{C}^{-1} \))</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <div class="formula-box">
+                            \( R = R_0 [1 + \alpha (T - T_0)] = 3.35 [1 + (4.3 \times 10^{-3})(50)] \)
+                        </div>
+                        <div class="formula-box">
+                            \( R = 3.35 (1 + 0.215) = 4.07  \Omega \approx 4.1  \Omega \)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 8 -->
+                <div class="example">
+                    <div class="example-number">8</div>
+                    <h3 class="example-title">المثال الثامن | Example 8</h3>
+                    
+                    <div class="problem-section">
+                        <div class="problem-title">نص المسألة | Problem Statement</div>
+                        <div class="problem-content">
+                            <p class="arabic">في نموذج بور، يدور إلكترون ذرة هيدروجين في مدار نصف قطره \( 5.3 \times 10^{-11}  \text{m} \) بسرعة \( 2.2 \times 10^6  \text{m/s} \). احسب التردد والتيار في المدار.</p>
+                            <p class="english">In Bohr model, electron orbits at radius \( 5.3 \times 10^{-11}  \text{m} \) with speed \( 2.2 \times 10^6  \text{m/s} \). Find frequency and current.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-section">
+                        <div class="solution-title">الحل | Solution</div>
+                        <p><strong>التردد (عدد الدورات في الثانية):</strong></p>
+                        <div class="formula-box">
+                            \( f = \frac{v}{2\pi r} = \frac{2.2 \times 10^6}{2\pi (5.3 \times 10^{-11})} = 6.6 \times 10^{15}  \text{Hz} \)
+                        </div>
+                        <p><strong>التيار (الشحنة المارة في الثانية):</strong></p>
+                        <div class="formula-box">
+                            \( I = e f = (1.6 \times 10^{-19})(6.6 \times 10^{15}) = 1.06 \times 10^{-3}  \text{A} = 1.06  \text{mA} \)
+                        </div>
+                        <div class="note-box">
+                            <div class="note-title">ملاحظة | Note</div>
+                            <p>الإلكترون يحمل شحنة \( e \) في كل دورة، فمعدل مرور الشحنة = التيار.</p>
+                            <p class="english">Electron carries charge \( e \) per revolution, so charge flow rate = current.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="final-notes">
+                <h3>✨ ملاحظات ختامية | Final Notes</h3>
+                <ul>
+                    <li>جميع الحلول مبنية على القوانين الفيزيائية الأساسية مع مراعاة الوحدات النظامية الدولية (SI).</li>
+                    <li>الجهد الكهربائي كمية قياسية (تُجمع جبرياً)، بينما المجال الكهربائي كمية متجهة (تُجمع متجهياً).</li>
+                    <li>في دوائر التوالي: نفس التيار يمر في جميع العناصر، وفي دوائر التوازي: نفس فرق الجهد على جميع العناصر.</li>
+                    <li>الشغل الموجب يعني إضافة طاقة للشحنة، والسالب يعني فقدان طاقة.</li>
+                    <li>تم إعداد هذا الملف باحترافية عالية للطالب علي عدنان – كلية الهندسة – هندسة الأمن السيبراني – المرحلة الأولى – جامعة المنارة</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p><strong>تم إعداد هذا الملف خصيصاً للطالب علي عدنان</strong></p>
+            <p class="english">Professionally prepared exclusively for student Ali Adnan</p>
+            <p>كلية الهندسة - هندسة الأمن السيبراني - المرحلة الأولى</p>
+            <p class="english">College of Engineering - Cyber Security Engineering - First Stage</p>
+            <p>جامعة المنارة | 2023-2024</p>
+            <p class="english">Al-Manara University | 2023-2024</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const sections = document.querySelectorAll('.lecture-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs and sections
+                    tabs.forEach(t => t.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Smooth scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Ensure MathJax renders properly after tab changes
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    if (typeof MathJax !== 'undefined') {
+                        MathJax.typesetPromise();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
